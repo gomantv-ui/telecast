@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "TeleCast – Enviar vídeo a la tele",
+  "short_name": "TeleCast",
+  "version": "1.0.0",
+  "description": "Detecta el vídeo que suena en la pestaña y lo manda a la app TeleCast de tu Android TV / Fire TV, con mando a distancia.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "TeleCast",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["webRequest", "webNavigation", "storage", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <h1>TeleCast</h1>
+    <span id="tvState" class="pill">…</span>
+    <button id="gear" class="icon" title="Ajustes">⚙</button>
+  </header>
+
+  <section id="settings" hidden>
+    <label class="field">IP de la tele (sale en la pantalla de la app)
+      <input id="host" placeholder="192.168.1.50" spellcheck="false">
+    </label>
+    <div class="row">
+      <button id="save" class="primary">Guardar</button>
+      <button id="test">Probar conexión</button>
+    </div>
+    <label class="chk"><input type="checkbox" id="optResume" checked> Empezar en el mismo punto que en el PC</label>
+    <label class="chk"><input type="checkbox" id="optPause" checked> Pausar el vídeo del PC al enviarlo</label>
+  </section>
+
+  <section id="remote" hidden>
+    <div id="nowTitle" class="now"></div>
+    <input type="range" id="seek" min="0" max="1000" value="0">
+    <div class="times"><span id="tPos">0:00</span><span id="tDur">0:00</span></div>
+    <div class="ctrls">
+      <button data-rel="-30000" title="Atrás 30 s">−30</button>
+      <button data-rel="-10000" title="Atrás 10 s">−10</button>
+      <button id="playpause" class="big" title="Play / pausa">⏯</button>
+      <button data-rel="10000" title="Adelante 10 s">+10</button>
+      <button data-rel="30000" title="Adelante 30 s">+30</button>
+      <button id="stop" title="Detener">⏹</button>
+    </div>
+    <div class="grid">
+      <label>Calidad<select id="selQuality" data-action="quality"></select></label>
+      <label>Audio<select id="selAudio" data-action="audio"></select></label>
+      <label>Subtítulos<select id="selSubs" data-action="subs"></select></label>
+      <label>Velocidad
+        <select id="selSpeed" data-action="speed">
+          <option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1">Normal</option>
+          <option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option>
+        </select>
+      </label>
+      <label>Imagen
+        <select id="selResize" data-action="resize">
+          <option value="fit">Ajustar</option><option value="zoom">Rellenar (zoom)</option><option value="fill">Estirar</option>
+        </select>
+      </label>
+    </div>
+    <div id="tvError" class="error" hidden></div>
+  </section>
+
+  <section>
+    <h2>Vídeos de esta pestaña</h2>
+    <p id="emptyHint" class="hint">Todavía no he visto ningún vídeo. Dale al play en la web (que empiece a reproducirse) y vuelve a abrir TeleCast.</p>
+    <ul id="list"></ul>
+    <details>
+      <summary>Enviar un enlace a mano</summary>
+      <div class="row">
+        <input id="manualUrl" placeholder="https://…/video.m3u8" spellcheck="false">
+        <button id="manualSend" class="primary">Enviar</button>
+      </div>
+    </details>
+  </section>
+
+  <div id="toast" hidden></div>
+  <script src="popup.js"></script>
+</body>
+</html>
