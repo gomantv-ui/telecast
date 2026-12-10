@@ -1,0 +1,62 @@
+name: Compilar TeleCast
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Crear la firma la primera vez (y guardarla en el repo)
+        run: |
+          if [ ! -f tv-app/app/telecast.keystore ]; then
+            keytool -genkeypair -keystore tv-app/app/telecast.keystore -storepass telecast -keypass telecast \
+              -alias telecast -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=TeleCast"
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add tv-app/app/telecast.keystore
+            git commit -m "Firma fija de la app [skip ci]"
+            git push
+          fi
+
+      - name: Compilar APK
+        working-directory: tv-app
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Preparar archivos
+        run: |
+          cp tv-app/app/build/outputs/apk/release/app-release.apk TeleCast.apk
+          cd chrome-extension && zip -r ../TeleCast-extension-chrome.zip . && cd ..
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TeleCast
+          path: |
+            TeleCast.apk
+            TeleCast-extension-chrome.zip
+
+      - name: Publicar en Releases (enlace fijo para Downloader)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: TeleCast (última versión)
+          make_latest: true
+          files: |
+            TeleCast.apk
+            TeleCast-extension-chrome.zip
